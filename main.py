@@ -1,5 +1,7 @@
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
+from fastapi.staticfiles import StaticFiles
+from fastapi.responses import FileResponse
 
 from database import engine
 import models
@@ -32,6 +34,13 @@ app.include_router(matches.router)
 app.include_router(goals.router)
 app.include_router(attack_plays.router)
 app.include_router(analysis.router)
+
+app.mount("/static", StaticFiles(directory="static"), name="static")
+
+
+@app.get("/ui", tags=["UI"])
+def ui():
+    return FileResponse("static/index.html")
 
 
 @app.get("/", tags=["Root"])
